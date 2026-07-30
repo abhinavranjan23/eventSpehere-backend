@@ -10,6 +10,7 @@ A production-grade, scalable backend for a generic Community Event Platform. Des
 ## 🚀 Features
 
 ### Core Domain
+
 - **Hybrid Communities**: Support for Neighborhood (Private), Hobby (Public), and Business (Promotional) groups.
 - **Geo-Spatial Discovery**: Location-based search for events and communities using MongoDB GeoJSON.
 - **Advanced Event Management**:
@@ -19,6 +20,7 @@ A production-grade, scalable backend for a generic Community Event Platform. Des
 - **Interactive Features**: Comment threads and Cloudinary-backed photo galleries.
 
 ### Security & Architecture
+
 - **Enterprise-Grade Auth**: JWT Access/Refresh token rotation, HttpOnly cookies, and Role-Based Access Control (RBAC).
 - **Production-Grade Security**:
   - Environment variable validation with Zod
@@ -42,11 +44,11 @@ A production-grade, scalable backend for a generic Community Event Platform. Des
 
 ## 🛡️ Use Case Satisfaction
 
-| Use Case | Implementation Mapping |
-| :--- | :--- |
+| Use Case                      | Implementation Mapping                                                                                                                                      |
+| :---------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Neighborhood Associations** | Supported via `CommunityType.NEIGHBORHOOD` and `EventVisibility.COMMUNITY_ONLY`. This ensures private club meetings remain invisible to the general public. |
-| **Meetup & Hobby Groups** | Enabled by `EventCategory` filtering and `EventVisibility.PUBLIC`. Interest-based discovery allows users to find "Tech" or "Sports" communities nearby. |
-| **Local Business Promotion** | Supported via `CommunityType.BUSINESS`. Businesses can host branding events with a strict `capacity` limit to manage foot traffic and seat availability. |
+| **Meetup & Hobby Groups**     | Enabled by `EventCategory` filtering and `EventVisibility.PUBLIC`. Interest-based discovery allows users to find "Tech" or "Sports" communities nearby.     |
+| **Local Business Promotion**  | Supported via `CommunityType.BUSINESS`. Businesses can host branding events with a strict `capacity` limit to manage foot traffic and seat availability.    |
 
 ## ✅ Feature Implementation Audit
 
@@ -117,31 +119,34 @@ src/
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
-   git clone https://github.com/your-org/eventsphere-backend.git
+   git clone https://github.com/abhinavranjan23/eventsphere-backend.git
    cd eventsphere-backend
    ```
 
 2. **Install Dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Configure Environment**
    Create a `.env` file in the root directory:
+
    ```env
    PORT=5000
    MONGO_URI=mongodb://localhost:27017/eventsphere
-   
+
    # Security
    JWT_SECRET=your_super_secret_access_key
    JWT_REFRESH_SECRET=your_super_secret_refresh_key
    CORS_ORIGIN=http://localhost:3000
-   
+
    # Infrastructure
    REDIS_HOST=localhost
    REDIS_PORT=6379
-   
+
    # Media
    CLOUDINARY_CLOUD_NAME=your_cloud_name
    CLOUDINARY_API_KEY=your_api_key
@@ -149,6 +154,7 @@ src/
    ```
 
 4. **Run the Server**
+
    ```bash
    # Development Mode
    npm run dev
@@ -161,9 +167,11 @@ src/
 ## 📖 API Documentation
 
 ### Interactive Swagger Documentation
+
 Access comprehensive API documentation at: **http://localhost:5000/api-docs**
 
 **Features**:
+
 - 40+ documented endpoints with request/response schemas
 - Interactive "Try it out" functionality
 - JWT authentication support
@@ -171,39 +179,43 @@ Access comprehensive API documentation at: **http://localhost:5000/api-docs**
 - Request/response examples with validation rules
 
 ### 🔐 Authentication (`/api/auth`)
-| Method | Endpoint | Description | Access | 
-|:---|:---|:---|:---|
-| `POST` | `/register` | Register a new user | Public |
-| `POST` | `/login` | Login & receive tokens | Public |
-| `POST` | `/refresh` | Refresh access token | Public (Cookie) |
-| `POST` | `/logout` | Logout & clear session | Authenticated |
+
+| Method | Endpoint    | Description            | Access          |
+| :----- | :---------- | :--------------------- | :-------------- |
+| `POST` | `/register` | Register a new user    | Public          |
+| `POST` | `/login`    | Login & receive tokens | Public          |
+| `POST` | `/refresh`  | Refresh access token   | Public (Cookie) |
+| `POST` | `/logout`   | Logout & clear session | Authenticated   |
 
 ### 🏙️ Communities (`/api/communities`)
-| Method | Endpoint | Description | Access |
-|:---|:---|:---|:---|
-| `POST` | `/` | Create a new community | Organizer/Admin |
-| `GET` | `/` | List all communities | Public |
-| `POST` | `/:id/join` | Join a community | Authenticated |
+
+| Method | Endpoint    | Description            | Access          |
+| :----- | :---------- | :--------------------- | :-------------- |
+| `POST` | `/`         | Create a new community | Organizer/Admin |
+| `GET`  | `/`         | List all communities   | Public          |
+| `POST` | `/:id/join` | Join a community       | Authenticated   |
 
 ### 📅 Events (`/api/events`)
-| Method | Endpoint | Description | Access |
-|:---|:---|:---|:---|
-| `GET` | `/` | Search events (filters: lat, long, category) | Public |
-| `POST` | `/` | Create an event | Organizer/Admin |
-| `GET` | `/:id` | Get event details | Public |
-| `PATCH` | `/:id` | Update event details | Organizer (Owner) |
-| `DELETE` | `/:id` | Delete event | Organizer (Owner) |
-| `POST` | `/:id/rsvp` | RSVP to event (Going/Maybe/Cancel) | Authenticated |
-| `GET` | `/:id/attendees` | Get attendee list with status | Public |
-| `POST` | `/:id/checkin/:userId` | Check-in user at event | Organizer/Admin |
-| `POST` | `/:id/comments` | Post a comment/question | Authenticated |
-| `GET` | `/:id/comments` | Get event comments | Public |
-| `POST` | `/:id/photos` | Upload event gallery photo | Organizer/Admin |
+
+| Method   | Endpoint               | Description                                  | Access            |
+| :------- | :--------------------- | :------------------------------------------- | :---------------- |
+| `GET`    | `/`                    | Search events (filters: lat, long, category) | Public            |
+| `POST`   | `/`                    | Create an event                              | Organizer/Admin   |
+| `GET`    | `/:id`                 | Get event details                            | Public            |
+| `PATCH`  | `/:id`                 | Update event details                         | Organizer (Owner) |
+| `DELETE` | `/:id`                 | Delete event                                 | Organizer (Owner) |
+| `POST`   | `/:id/rsvp`            | RSVP to event (Going/Maybe/Cancel)           | Authenticated     |
+| `GET`    | `/:id/attendees`       | Get attendee list with status                | Public            |
+| `POST`   | `/:id/checkin/:userId` | Check-in user at event                       | Organizer/Admin   |
+| `POST`   | `/:id/comments`        | Post a comment/question                      | Authenticated     |
+| `GET`    | `/:id/comments`        | Get event comments                           | Public            |
+| `POST`   | `/:id/photos`          | Upload event gallery photo                   | Organizer/Admin   |
 
 ### 📸 Uploads
+
 - Integrated directly into Event endpoints (`POST /api/events/:id/photos`) using Cloudinary.
 
-*(All `POST` endpoints expect JSON bodies unless specified otherwise)*
+_(All `POST` endpoints expect JSON bodies unless specified otherwise)_
 
 ## 🛡️ Security Practices
 
@@ -232,11 +244,13 @@ Access comprehensive API documentation at: **http://localhost:5000/api-docs**
 ## 🏥 Health & Monitoring
 
 ### Health Check Endpoints
+
 - **GET /health/health**: Comprehensive health check (API, Database, Redis, memory, uptime)
 - **GET /health/ready**: Readiness probe for load balancers
 - **GET /health/live**: Liveness probe for container orchestration
 
 ### Logging
+
 - Structured logging with Winston
 - Request ID tracking (UUID)
 - Request/response timing
@@ -246,6 +260,7 @@ Access comprehensive API documentation at: **http://localhost:5000/api-docs**
 ## 📝 Recent Updates
 
 ### Production Optimizations (Latest)
+
 - **Critical Priority (12/12 Complete)**:
   - Environment variable validation with Zod
   - Enhanced database connection with pooling and error handling
@@ -253,7 +268,6 @@ Access comprehensive API documentation at: **http://localhost:5000/api-docs**
   - Production-grade security headers (CSP, HSTS)
   - Redis-based distributed rate limiting
   - Frontend error boundaries and API error handling
-  
 - **High Priority (10/14 Complete)**:
   - Redis caching service implementation
   - Standardized API response format
@@ -261,11 +275,11 @@ Access comprehensive API documentation at: **http://localhost:5000/api-docs**
   - Structured logging with request context
   - File upload security validation
   - Enhanced health check endpoints
-  
 - **Medium Priority**:
   - Complete Swagger/OpenAPI documentation (40+ endpoints)
 
 ### Previous Updates
+
 - **Logic Refactoring**: Transitioned high-complexity modules (e.g., `notification.worker.ts`) from brittle `switch/if-else` blocks to extensible lookup-based handler patterns.
 - **Async Reliability**: Improved notification worker stability with better error handling and structured logging.
 - **API Performance**: Optimized database queries for GeoJSON discovery and capacity management.
