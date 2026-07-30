@@ -1,0 +1,15 @@
+{"level":"info","message":"Redis connected successfully","timestamp":"2026-02-14 20:27:50"}
+{"host":"cluster0-shard-00-01.en1oo.mongodb.net","level":"info","message":"MongoDB connected successfully","name":"eventSphere","timestamp":"2026-02-14 20:27:51"}
+{"level":"info","message":"Initializing virus scanner...","timestamp":"2026-02-14 20:27:51"}
+{"level":"warn","message":"ClamAV virus scanning is disabled","timestamp":"2026-02-14 20:27:51"}
+{"level":"info","message":"Server running on port 5000 in development mode","timestamp":"2026-02-14 20:27:51"}
+{"level":"info","message":"Redis connected successfully","timestamp":"2026-02-14 20:28:30"}
+{"host":"cluster0-shard-00-01.en1oo.mongodb.net","level":"info","message":"MongoDB connected successfully","name":"eventSphere","timestamp":"2026-02-14 20:28:32"}
+{"level":"info","message":"Initializing virus scanner...","timestamp":"2026-02-14 20:28:32"}
+{"level":"warn","message":"ClamAV virus scanning is disabled","timestamp":"2026-02-14 20:28:32"}
+{"level":"info","message":"Server running on port 5000 in development mode","timestamp":"2026-02-14 20:28:32"}
+{"level":"info","message":"SIGINT received. Starting graceful shutdown...","timestamp":"2026-02-14 20:31:54"}
+{"level":"info","message":"HTTP server closed","timestamp":"2026-02-14 20:31:54"}
+{"level":"warn","message":"MongoDB disconnected. Attempting to reconnect...","timestamp":"2026-02-14 20:31:54"}
+{"level":"info","message":"MongoDB connection closed","timestamp":"2026-02-14 20:31:54"}
+{"level":"info","message":"Redis connection closed","timestamp":"2026-02-14 20:31:54"}
